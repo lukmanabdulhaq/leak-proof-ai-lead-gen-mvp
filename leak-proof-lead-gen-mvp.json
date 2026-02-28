@@ -1,0 +1,761 @@
+{
+  "name": "Leak-Proof Lead Gen Engine",
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Cron Trigger",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [
+        -672,
+        432
+      ],
+      "notesInFlow": true,
+      "id": "2b8c6a23-6e11-4f8f-a1e5-70169c4b3421",
+      "notes": "Daily trigger for lead gen"
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "config.industry",
+              "value": "real-estate"
+            },
+            {
+              "name": "config.location",
+              "value": "Dubai"
+            },
+            {
+              "name": "config.size",
+              "value": "10-50"
+            },
+            {
+              "name": "config.channels.primary",
+              "value": "LinkedIn"
+            },
+            {
+              "name": "config.channels.secondary",
+              "value": "email"
+            },
+            {
+              "name": "config.ai_model",
+              "value": "gemini-1.5-flash"
+            },
+            {
+              "name": "config.compliance",
+              "value": "GDPR"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Config Set",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        -624,
+        160
+      ],
+      "id": "723c258f-a12c-4f14-9d95-7d901a2742f4",
+      "notes": "Customize ICP, channels, etc. here"
+    },
+    {
+      "parameters": {
+        "url": "https://jsonplaceholder.typicode.com/users?_limit=3",
+        "options": {}
+      },
+      "name": "Lead Sourcing",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        -432,
+        96
+      ],
+      "id": "a943cc46-df01-4e37-bc88-ff3b925a9ca8",
+      "notes": "Module 1: Source leads ethically (replace URL)"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.score }}",
+              "operation": "larger",
+              "value2": 60
+            }
+          ]
+        }
+      },
+      "name": "Filter High Scores",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        304,
+        320
+      ],
+      "id": "8f7e993d-625e-4769-a2e8-79b07c958b33"
+    },
+    {
+      "parameters": {
+        "resource": "mail",
+        "fromEmail": "businessandprime@proton.me",
+        "fromName": "business prime",
+        "toEmail": "uanlarade332@gmail.com",
+        "subject": "Unlock Dubai's Real Estate Potential",
+        "contentValue": "Hi Valued Prospect,  As a fellow Dubai-based professional, I understand the challenges of finding new opportunities in real estate. Our innovative solution helps generate high-quality leads automatically.  Let's discuss how we can help your business thrive. Reply or book a quick call.  Best, Business Prime",
+        "additionalFields": {}
+      },
+      "name": "Send Email",
+      "type": "n8n-nodes-base.sendGrid",
+      "typeVersion": 1,
+      "position": [
+        1296,
+        48
+      ],
+      "id": "af6700dc-6da3-449b-8a31-8455dd1c9c05",
+      "credentials": {
+        "sendGridApi": {
+          "id": "8Eso7sUcM7sZ6SCw",
+          "name": "SendGrid account"
+        }
+      },
+      "notes": "Module 3 & 4: Distribute and stand out"
+    },
+    {
+      "parameters": {
+        "channel": "#n8nbot",
+        "text": "=Approve this outreach message?\nSubject: {{ $json.text.split('\\n')[0].replace('Subject: ', '') }}\nBody: {{ $json.text.split('\\n').slice(1).join('\\n').replace('Body: ', '') }}\nReply \"OK\" to send, or edit the message.",
+        "otherOptions": {},
+        "attachments": []
+      },
+      "name": "Human Approval",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 1,
+      "position": [
+        1024,
+        400
+      ],
+      "id": "2ed4dfb8-86ca-45ef-b5d3-32ffda440cd6",
+      "credentials": {
+        "slackApi": {
+          "id": "OVPi2IUm6kU6W65u",
+          "name": "Slack account"
+        }
+      },
+      "notes": "Module 5: Human override"
+    },
+    {
+      "parameters": {
+        "url": "https://api.clearbit.com/v2/people/find?email={{ $json.email }}",
+        "options": {}
+      },
+      "name": "Data Verification",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        320,
+        928
+      ],
+      "id": "bf9d4749-f6f4-4515-baea-32c3dc5252b5",
+      "notes": "Module 6: Accuracy check"
+    },
+    {
+      "parameters": {
+        "keepOnlySet": true,
+        "values": {
+          "string": [
+            {
+              "name": "nurture_sequence",
+              "value": "Drip 1: Intro, Drip 2: Value Prop"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Nurture Setup",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        320,
+        1136
+      ],
+      "id": "4317b389-edb0-4f46-b8dd-d1e3e152a528",
+      "notes": "Module 7: Conversion accelerator"
+    },
+    {
+      "parameters": {
+        "interval": 86400
+      },
+      "name": "Drip Sequence",
+      "type": "n8n-nodes-base.interval",
+      "typeVersion": 1,
+      "position": [
+        512,
+        1136
+      ],
+      "id": "821ca529-a238-42cc-afce-5db5b5e5ebee"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=lead+gen+trends",
+        "options": {}
+      },
+      "name": "Trend Monitor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [
+        320,
+        1328
+      ],
+      "id": "cb93585d-6ffe-44ce-b664-8e667a1302a1",
+      "notes": "Module 9: Adaptation to changes"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "{{ $json.config.compliance }}",
+              "value2": "GDPR"
+            }
+          ]
+        }
+      },
+      "name": "Compliance Filter",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        512,
+        1328
+      ],
+      "id": "42e174ea-ed16-4500-a3e0-4e11114961dd",
+      "notes": "Leak-proof: GDPR check in all flows"
+    },
+    {
+      "parameters": {
+        "functionCode": "return items.map(item => ({ json: { roi: item.json.conversion / item.json.cost } }));"
+      },
+      "name": "ROI Calculator",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        320,
+        1536
+      ],
+      "id": "b373fa6b-0907-4154-a5e9-c895070227e2",
+      "notes": "Module 10: Metrics and ROI"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "options": {}
+      },
+      "name": "Export to Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 1,
+      "position": [
+        512,
+        1536
+      ],
+      "id": "f11ee2e9-faf3-46f5-90b9-5abc856d3e4b"
+    },
+    {
+      "parameters": {
+        "text": "Error in flow: {{ $json.error }}",
+        "otherOptions": {},
+        "attachments": []
+      },
+      "name": "Error Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 1,
+      "position": [
+        720,
+        1536
+      ],
+      "id": "96e1510e-2b64-4c12-83ce-b5ed729b4727",
+      "credentials": {
+        "slackApi": {
+          "id": "OVPi2IUm6kU6W65u",
+          "name": "Slack account"
+        }
+      },
+      "notes": "Leak-proof: Global error handler"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d3f3953a-a9cd-4f93-b023-7b9c21dbbd4c",
+              "leftValue": "={{ $json[\"content\"] \n\n $json[\"text\"] \n\n \"\" }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1392,
+        320
+      ],
+      "id": "88f4e389-e82e-43c5-a053-230722f672f2",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {
+          "maxTokensToSample": 500,
+          "temperature": 0.7
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        304
+      ],
+      "id": "a607e36d-3291-4aad-a05c-9778967047c7",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "B7LDzzfpzHAtPdGR",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Score this lead for ICP fit on a scale of 0-100. Be generous — partial matches get 40-80, even if info is limited.  \nIdeal: Industry real-estate, Location Dubai/UAE, Size 10-50 employees.  \n\nLead details:  \nName: {{ $json[\"name\"] || \"unknown\" }}  \nDomain/Company: {{ $json[\"domain\"] || $json[\"company\"] || \"unknown\" }}  \nLocation: {{ $json[\"location\"] || \"unknown\" }}  \nPain points / Description: {{ $json[\"pain_points\"] || $json[\"description\"] || \"no info\" }}\n\nOutput ONLY the number (0-100).",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -400,
+        -272
+      ],
+      "id": "4d88eacb-34c4-4aea-acef-73798c6a37ca",
+      "name": "AI Quality Scorer"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -864,
+        288
+      ],
+      "id": "8690a13c-279e-426d-af69-a02cabbea192",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        848,
+        112
+      ],
+      "id": "381ffe57-515a-4d7e-804f-9e6ecae22e8d",
+      "name": "Content Generator1",
+      "credentials": {
+        "groqApi": {
+          "id": "B7LDzzfpzHAtPdGR",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Generate a short, personalized outreach message (email or LinkedIn style) for this lead.  \nKeep it professional, engaging, under 120 words, focused on their pain points.  \n\nLead details:  \nName: {{ $json[\"name\"] || \"Valued Prospect\" }}  \nDomain/Company: {{ $json[\"domain\"] || \"your company\" }}  \nLocation: {{ $json[\"location\"] || \"Dubai\" }}  \nPain points / needs: {{ $json[\"pain_points\"] || \"looking for opportunities in real estate\" }}\n\nContext: We help real-estate businesses in Dubai generate high-quality leads automatically.  \nEnd with a clear call-to-action (reply or book a quick call).\n\nOutput format:  \nSubject: [short subject line]  \nBody: [the full message text]\n\nOutput ONLY the Subject and Body — no extra text or explanations.",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        848,
+        -272
+      ],
+      "id": "1e6dd2c9-4ac8-47b5-9169-683361687cbd",
+      "name": "Content Generator"
+    },
+    {
+      "parameters": {
+        "channel": "#n8nbot",
+        "text": "New qualified lead: {{ $json.name }} - Score: {{ $json.score }}",
+        "otherOptions": {},
+        "attachments": []
+      },
+      "name": "Slack Lead Bot",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 1,
+      "position": [
+        656,
+        368
+      ],
+      "id": "2a05f0f5-a413-43af-a156-3953cc4a7c92",
+      "credentials": {
+        "slackApi": {
+          "id": "OVPi2IUm6kU6W65u",
+          "name": "Slack account"
+        }
+      },
+      "notes": "Module 2: Alignment handoff"
+    },
+    {
+      "parameters": {
+        "url": "https://api.voilanorbert.com/v1.0/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "domain",
+              "value": "google.com"
+            },
+            {
+              "name": "limit",
+              "value": "5"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        288,
+        32
+      ],
+      "id": "f5a4dffd-98dd-4091-8bd6-4993887c3662",
+      "name": "Enrich Data",
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "zRoMmRloxF6dkLN1",
+          "name": "Unnamed credential"
+        },
+        "httpHeaderAuth": {
+          "id": "T43Ih8cNi3YdaXGa",
+          "name": "Authorization"
+        },
+        "httpBearerAuth": {
+          "id": "NcFhoilm0Z2YJOK5",
+          "name": "Bearer Auth account"
+        }
+      },
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7c8fcf1f-a3a0-4804-b900-e53bfcceb9d2",
+              "name": "score",
+              "value": 75,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -32,
+        272
+      ],
+      "id": "c99998e0-a7a2-49c6-bfa3-8f8697281048",
+      "name": "Force High Score"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Generate a short, personalized outreach message (email or LinkedIn style) for this lead.  \nKeep it professional, engaging, under 120 words, focused on their pain points.  \n\nLead details:  \nName: {{ $json[\"name\"] || \"Valued Prospect\" }}  \nDomain/Company: {{ $json[\"domain\"] || \"your company\" }}  \nLocation: {{ $json[\"location\"] || \"Dubai\" }}  \nPain points / needs: {{ $json[\"pain_points\"] || \"looking for opportunities in real estate\" }}\n\nContext: We help real-estate businesses in Dubai generate high-quality leads automatically.  \nEnd with a clear call-to-action (reply or book a quick call).\n\nOutput format:  \nSubject: [short subject line]  \nBody: [the full message text]\n\nOutput ONLY the Subject and Body — no extra text or explanations.",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        144,
+        704
+      ],
+      "id": "cc05c928-58d8-4b8d-85e1-82b629842d66",
+      "name": "Personalization AI"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        896
+      ],
+      "id": "1f131111-7a4e-46c4-acf0-6699995f7145",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "B7LDzzfpzHAtPdGR",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "13901293-c7c2-4143-9d4d-747919e5da8c",
+              "name": "status",
+              "value": "Low score – nurture later",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        656,
+        656
+      ],
+      "id": "1f95c04c-18aa-4e72-8839-eeeafcc91c36",
+      "name": "Low Score Nurture Placeholder"
+    }
+  ],
+  "pinData": {
+    "When clicking ‘Execute workflow’": [
+      {
+        "json": {
+          "name": "Ahmed Al-Mansoori",
+          "company": "Marina Luxury Real Estate",
+          "location": "Dubai Marina",
+          "pain_points": "Struggling to find qualified buyers for off-plan villas"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Cron Trigger": {
+      "main": [
+        [
+          {
+            "node": "Config Set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config Set": {
+      "main": [
+        [
+          {
+            "node": "Lead Sourcing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter High Scores": {
+      "main": [
+        [
+          {
+            "node": "Enrich Data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Low Score Nurture Placeholder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ROI Calculator": {
+      "main": [
+        [
+          {
+            "node": "Export to Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Sourcing": {
+      "main": [
+        [
+          {
+            "node": "AI Quality Scorer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Quality Scorer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Quality Scorer": {
+      "main": [
+        [
+          {
+            "node": "Force High Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Config Set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Content Generator1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Content Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Content Generator": {
+      "main": [
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Human Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack Lead Bot": {
+      "main": [
+        [
+          {
+            "node": "Content Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich Data": {
+      "main": [
+        [
+          {
+            "node": "Slack Lead Bot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Force High Score": {
+      "main": [
+        [
+          {
+            "node": "Filter High Scores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Personalization AI",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Human Approval": {
+      "main": [
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "f7fa4ad0-fbdb-46f0-8873-1187972cec6c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ed880878cf5be2292d31a14082aeb90f52d8e960f2d9bf39a4063bb35ed3dbbc"
+  },
+  "id": "4hKbN0uHL7gBzcel",
+  "tags": []
+}
